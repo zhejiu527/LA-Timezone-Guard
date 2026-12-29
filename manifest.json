@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "LA Timezone Guard",
+  "description": "Enforce America/Los_Angeles consistently across pages, iframes, and background workers via CDP engine override and document_start guard.",
+  "version": "1.1.0",
+  "permissions": [
+    "debugger",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "LA Timezone Guard (Click to re-attach current tab & workers)"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-ping.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["main-guard.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
